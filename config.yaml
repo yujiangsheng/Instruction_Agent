@@ -1,0 +1,33 @@
+# Iris 智能体配置文件
+
+model:
+  # 模型 API 基础地址（兼容 OpenAI API 格式，可对接 Ollama / vLLM / LMStudio 等）
+  # 默认使用本地 Ollama 服务
+  base_url: "http://localhost:11434/v1"
+  # 模型名称（Ollama 格式：qwen2.5:7b；也可使用其他小 LLM）
+  model_name: "qwen2.5:7b"
+  # API Key（本地部署可留空或填任意值）
+  api_key: "EMPTY"
+  # 生成参数
+  temperature: 0.1
+  max_tokens: 2048
+
+memory:
+  # SQLite 数据库路径（存储长期记忆、持久记忆、RAG 知识库、RL 经验）
+  db_path: "iris_memory.db"
+  # 工作记忆保留的最大对话轮数
+  working_max_turns: 20
+
+rl:
+  # 是否启用深度强化学习
+  enabled: true
+  # DQN 策略网络权重保存路径
+  model_path: "iris_dqn.json"
+  # 探索率初始值（0.0~1.0，越高探索越多，会随训练自动衰减）
+  epsilon: 0.3
+  # 每 N 次交互触发一次训练
+  train_interval: 5
+
+server:
+  host: "0.0.0.0"
+  port: 8080
